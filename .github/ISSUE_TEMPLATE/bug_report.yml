@@ -1,0 +1,85 @@
+name: Bug report
+description: 报告过滤/渲染异常、崩溃或与 Sodium 的兼容问题
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前麻烦先确认：
+
+        - 用的是 **Minecraft 1.21.1 + NeoForge 21.1.x**
+        - 已安装 GT6CE（纯原版环境也可以，但很多地层预设不会出现）
+        - 已经看过 README 的「已知限制」
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: gt6ce_xray 版本
+      description: mods 目录里的 jar 名，或日志里的版本号
+      placeholder: "0.1.5"
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Minecraft / NeoForge 版本
+      placeholder: "1.21.1 / 21.1.268"
+    validations:
+      required: true
+
+  - type: input
+    id: gt6ce-version
+    attributes:
+      label: GT6CE 版本
+      placeholder: "1.0.9"
+
+  - type: dropdown
+    id: sodium
+    attributes:
+      label: Sodium 情况
+      options:
+        - 未安装 Sodium（原版渲染路径）
+        - Sodium 0.6.x
+        - Sodium 0.8.x
+        - 其他（请在下面说明）
+    validations:
+      required: true
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: 其它模组
+      description: 模组列表与版本；整合包可以直接贴完整列表
+      render: text
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 实际看到什么、和预期差在哪；有截图更好
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 进入含 GT6CE 地层的世界
+        2. 按 X 打开配置，选「透视」
+        3. 视角朝下看 y=20 附近
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志片段
+      description: |
+        `logs/latest.log` 中这几类行最关键：`渲染后端`、`Mixin 已生效`、`Sodium Mixin`，
+        以及任何 `Exception` 堆栈。文件很大时只贴相关片段即可。
+      render: text
+    validations:
+      required: true

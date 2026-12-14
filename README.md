@@ -1,5 +1,8 @@
 # GT6CE Xray
 
+[![build](https://github.com/tetnaow/gt6ce-xray/actions/workflows/build.yml/badge.svg)](https://github.com/tetnaow/gt6ce-xray/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/tetnaow/gt6ce-xray)](https://github.com/tetnaow/gt6ce-xray/releases)
+
 纯客户端的**地层透视辅助**，为 Minecraft 1.21.1 / NeoForge 上的 [GT6CE](https://github.com/GregTech6CE/GregTech6) 设计。
 
 > **定位**：这是给 GT6CE 世界生成/地层开发用的本地测试工具——快速核对岩层铺展、层厚和矿脉分布，
@@ -155,6 +158,14 @@ cd D:\gt6ce\gt6ce_xray
 
 > 本机特殊情况：由于沙箱限制，Gradle 必须提权运行，否则 JDK 的 ZipFS 会被判定为只读，
 > NeoForm 反编译产物编译会失败（`error while writing … package-info`）。
+>
+> 本机需要 HTTP 代理时，把 `systemProp.http.proxyHost` 等写进 `GRADLE_USER_HOME/gradle.properties`
+> （例如 `.gradle-home/gradle.properties`），**不要**写进仓库的 `gradle.properties`——CI 上没有本地代理。
+
+### 持续集成
+
+- `.github/workflows/build.yml`：push / PR 时在 Ubuntu + JDK 21 上跑 `gradlew build`，产物作为 artifact 上传
+- `.github/workflows/release.yml`：推 `v*` tag 时在校验 `mod_version` 与 tag 一致后自动构建并创建 Release
 
 ## 测试
 

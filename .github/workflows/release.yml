@@ -1,0 +1,54 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要发布的 tag，例如 v0.1.6（需已存在）'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # 防止 tag 与构建产物版本对不上（jar 名由 gradle.properties 的 mod_version 决定）
+      - name: Verify tag matches mod_version
+        run: |
+          VERSION=$(sed -n 's/^mod_version=//p' gradle.properties)
+          echo "mod_version=$VERSION tag=$TAG"
+          test "v$VERSION" = "$TAG"
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: GT6CE Xray ${{ env.TAG }}
+          files: |
+            build/libs/gt6ce_xray-*.jar
+          generate_release_notes: true
+          fail_on_unmatched_files: true
