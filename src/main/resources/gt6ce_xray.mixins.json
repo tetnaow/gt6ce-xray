@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.gt6ce.xray.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BlockMixin",
+    "BlockStateBaseMixin",
+    "BlockRenderDispatcherMixin",
+    "LevelRendererMixin",
+    "SectionOcclusionGraphMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

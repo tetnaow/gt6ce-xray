@@ -1,0 +1,20 @@
+# Gradle
+build/
+.gradle-home/
+.gradle/
+out/
+
+# 开发运行环境：存档、日志、测试用模组、配置都在这里，不属于源码
+run/
+
+# 本地下载物（体积大、含第三方分发物，不入库）
+tools/sodium/
+tools/*.jar
+tools/*.jar.bak
+
+# IDE / 系统
+.idea/
+*.iml
+.vscode/
+Thumbs.db
+.DS_Store

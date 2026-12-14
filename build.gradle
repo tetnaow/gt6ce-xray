@@ -1,0 +1,82 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = project.mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    // 纯客户端辅助模组，但仍保留一个 server 运行配置用于验证专用服务器下的加载安全。
+    runs {
+        client {
+            client()
+            gameDirectory = file('run/client')
+        }
+        // 开发调试用：直接进入 run/client/saves/TestWorld，跳过着色器/菜单点击
+        clientTest {
+            client()
+            gameDirectory = file('run/client')
+            if (project.hasProperty('testServer')) {
+                programArgument '--quickPlayMultiplayer'
+                programArgument project.property('testServer').toString()
+            } else {
+                programArgument '--quickPlaySingleplayer'
+                programArgument "${project.findProperty('testWorld') ?: 'TestWorld'}"
+            }
+            programArgument '--width'
+            programArgument '1280'
+            programArgument '--height'
+            programArgument '720'
+        }
+        server {
+            server()
+            gameDirectory = file('run/server')
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    var expandProps = [
+            minecraft_version      : project.minecraft_version,
+            minecraft_version_range: project.minecraft_version_range,
+            neoforge_version       : project.neoforge_version,
+            neoforge_version_range : project.neoforge_version_range,
+            loader_version_range   : project.loader_version_range,
+            mod_id                 : project.mod_id,
+            mod_name               : project.mod_name,
+            mod_version            : project.mod_version,
+            mod_authors            : project.mod_authors,
+            mod_description        : project.mod_description
+    ]
+    inputs.properties expandProps
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand expandProps
+    }
+}

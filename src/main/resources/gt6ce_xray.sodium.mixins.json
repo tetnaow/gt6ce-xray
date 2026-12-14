@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.gt6ce.xray.mixin.sodium",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.gt6ce.xray.mixin.SodiumCompatMixinPlugin",
+  "client": [
+    "LevelSliceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
